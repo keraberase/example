@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Information</h1>
+    <p>Click below to fetch student data from the server:</p>
+    <button id="fetchDataID">Fetch Student Data</button>
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Graduation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5">No data loaded</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        const fetchDataButton = document.getElementById('fetchDataID');
+        const tableBody = document.querySelector("#studentTable tbody");
+        fetchDataButton.addEventListener('click', fetchStudentData);
+        async function fetchStudentData() {
+            try {
+                const response = await fetch('/api/student');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const student = await response.json();
+                // clear table
+                tableBody.innerHTML = "";
+                // create row
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.course}</td>
+                    <td>${student.expectedGraduation}</td>
+                `;
+                tableBody.appendChild(row);
+            } catch (error) {
+                alert("An error occurred while fetching data:\n" + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

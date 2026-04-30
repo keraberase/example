@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Application</title>
+</head>
+<body>
+
+  <h1>Course Application Form</h1>
+
+  <form action="http://localhost:3000/apply" method="POST">
+
+    <label>Full Name:</label><br>
+    <input type="text" name="applicantName"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email"><br><br>
+
+    <label>Course:</label><br>
+    <input type="text" name="selectedCourse"><br><br>
+
+    <label>Level:</label><br>
+    <select name="courseLevel">
+      <option value="Certificate">Certificate</option>
+      <option value="Diploma">Diploma</option>
+      <option value="Degree">Degree</option>
+    </select><br><br>
+
+    <button type="submit">Apply</button>
+
+  </form>
+
+</body>
+</html>

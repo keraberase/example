@@ -35,6 +35,69 @@ app.get("/api/student", (req, res) => {
     res.json(student);
 });
 
+
+app.post("/apply", (req, res) => {
+    const reqBody = req.body;
+    const applicant = reqBody.applicantName;
+    const course = reqBody.selectedCourse;
+
+    console.log(`Received application from ${applicant}:`);
+    console.log(`${applicant} has applied for the ${course} course.`);
+    console.log(`${applicant} has applied to study at ${reqBody.courseLevel} level.`);
+    console.log(`Applicant email: ${reqBody.email}`);
+
+   res.send(`
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { 
+    font-family: Arial; 
+    max-width: 600px; 
+    margin: 50px auto; 
+    background: #f5f5f5; 
+    }
+    .card { background: white; 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+    }
+    h1 { 
+    color: #2c3e50; 
+    border-bottom: 2px solid #3498db; 
+    padding-bottom: 10px; 
+    }
+    p { 
+    line-height: 1.8; 
+    color: #555; 
+    }
+    .highlight { 
+    color: #3498db; 
+    font-weight: bold; 
+    }
+    .footer { 
+    margin-top: 20px; 
+    color: #999; 
+    font-size: 0.9rem; 
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Application Received </h1>
+    <p>Dear <span class="highlight">${applicant}</span>,</p>
+    <p>Thank you for your application.</p>
+    <p><strong>Course:</strong> ${course}</p>
+    <p><strong>Level:</strong> ${reqBody.courseLevel}</p>
+    <p><strong>Email:</strong> ${reqBody.email}</p>
+    <p>We will be in touch shortly.</p>
+    <div class="footer">Good luck! — The Admissions Team</div>
+  </div>
+</body>
+</html>
+`);
+});
+
 // Start server - should be LAST
 app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
